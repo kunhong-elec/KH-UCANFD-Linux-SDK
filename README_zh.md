@@ -7,15 +7,15 @@
 ## Release 下载安装 CI
 
 <!-- sdk-install-results:start -->
-<!-- sdk-install-run: 15.1 -->
+<!-- sdk-install-run: 17.1 -->
 
-SDK `1.7.0`
+SDK `1.7.1`
 
-[![Ubuntu 22.04.5 LTS · x86_64 · 6.8.0-1077-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+22.04.5+LTS+%C2%B7+x86_64+%C2%B7+6.8.0-1077-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/50244594987/job/154965094529)
-[![Ubuntu 24.04.5 LTS · x86_64 · 7.0.0-1020-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/50244594987/job/154965095021)
-[![Ubuntu 24.04.5 LTS · aarch64 · 7.0.0-1020-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/50244594987/job/154965094892)
-[![Ubuntu 26.04.1 LTS · x86_64 · 7.0.0-1021-aws | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1021-aws&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/50244594987/job/154965094867)
-[![Ubuntu 26.04.1 LTS · aarch64 · 7.0.0-1024-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/50244594987/job/154965095012)
+[![Ubuntu 22.04.5 LTS · x86_64 · 6.8.0-1077-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+22.04.5+LTS+%C2%B7+x86_64+%C2%B7+6.8.0-1077-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/50447170868/job/155656793182)
+[![Ubuntu 24.04.5 LTS · x86_64 · 7.0.0-1020-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/50447170868/job/155656793069)
+[![Ubuntu 24.04.5 LTS · aarch64 · 7.0.0-1020-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/50447170868/job/155656792845)
+[![Ubuntu 26.04.1 LTS · x86_64 · 7.0.0-1021-aws | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1021-aws&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/50447170868/job/155656793029)
+[![Ubuntu 26.04.1 LTS · aarch64 · 7.0.0-1024-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/50447170868/job/155656793114)
 
 <!-- sdk-install-results:end -->
 
