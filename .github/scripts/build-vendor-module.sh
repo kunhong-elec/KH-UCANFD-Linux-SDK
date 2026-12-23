@@ -77,7 +77,7 @@ case "$TARGET" in
     echo "$config_sha  $tree/.config" | sha256sum -c -
     # The older tree uses symbol CRCs. Generate them with its own Image.
     if [[ $profile == legacy ]]; then
-      exec bash "$scripts/rk3588-qemu.sh" "$tree"
+      exec bash "$scripts/build-rk3588.sh" "$tree"
     fi
     export LOCALVERSION=-rockchip-rk3588
     make -s -C "$tree" olddefconfig
@@ -98,7 +98,7 @@ version=$(modinfo -F version "$module")
 vermagic=$(modinfo -F vermagic "$module")
 printf 'SDK module %s, vermagic %s\n' "$version" "$vermagic"
 [[ $version == "Release_${RELEASE_TAG#v}_"* && $vermagic == "$KERNEL "* ]]
-echo "PASS $TARGET $KERNEL (stock configuration build)" | tee -a "$GITHUB_STEP_SUMMARY"
+echo "PASS $TARGET $KERNEL (stock configuration build)"
 if [[ $TARGET == rk3588 ]]; then
-  bash "$scripts/rk3588-qemu.sh" "$tree"
+  bash "$scripts/build-rk3588.sh" "$tree"
 fi

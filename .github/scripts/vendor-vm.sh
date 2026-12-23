@@ -70,4 +70,3 @@ timeout -k 10s 180s qemu-system-aarch64 \
 grep -Fx "PASS kcan install/load/unload/uninstall $KERNEL" boot.log
 grep -Fx 'Guest exit 0' boot.log
 if grep -E 'Kernel panic|Oops:|BUG:|Unable to handle kernel' boot.log; then exit 1; fi
-echo "PASS $TARGET $KERNEL in QEMU: installed, loaded and unloaded twice, uninstalled" >> "$GITHUB_STEP_SUMMARY"

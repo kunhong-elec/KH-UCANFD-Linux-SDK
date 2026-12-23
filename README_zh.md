@@ -20,15 +20,13 @@ SDK `1.7.2`
 [![Ubuntu 26.04.1 LTS · x86_64 · 7.0.0-1024-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420931062)
 [![Ubuntu 26.04.1 LTS · aarch64 · 7.0.0-1024-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420931232)
 
-**厂商内核（QEMU 驱动编译、安装、加载与卸载）**
-
-Jetson 使用 NVIDIA 原版内核。RK3588 使用适配 QEMU 的 Orange Pi 内核，6.1.99 另做原版配置编译检查。
+**ARM64 驱动兼容性**
 
 [![NVIDIA Jetson Orin Nano · aarch64 · 6.8.12-1021-tegra | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=NVIDIA+Jetson+Orin+Nano+%C2%B7+aarch64+%C2%B7+6.8.12-1021-tegra&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420931136)
 [![NVIDIA Jetson Orin Nano · aarch64 · 5.10.216-tegra | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=NVIDIA+Jetson+Orin+Nano+%C2%B7+aarch64+%C2%B7+5.10.216-tegra&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420930934)
 [![NVIDIA Jetson Orin Nano · aarch64 · 5.15.148-tegra | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=NVIDIA+Jetson+Orin+Nano+%C2%B7+aarch64+%C2%B7+5.15.148-tegra&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420931153)
-[![Orange Pi 5 Plus (RK3588) · aarch64 · 6.1.99-rockchip-rk3588-qemu | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Orange+Pi+5+Plus+%28RK3588%29+%C2%B7+aarch64+%C2%B7+6.1.99-rockchip-rk3588-qemu&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420930903)
-[![Orange Pi 5 Plus (RK3588) · aarch64 · 5.10.160-rockchip-rk3588-qemu | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Orange+Pi+5+Plus+%28RK3588%29+%C2%B7+aarch64+%C2%B7+5.10.160-rockchip-rk3588-qemu&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420930930)
+[![Orange Pi 5 Plus (RK3588) · aarch64 · 6.1.99 | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Orange+Pi+5+Plus+%28RK3588%29+%C2%B7+aarch64+%C2%B7+6.1.99&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420930903)
+[![Orange Pi 5 Plus (RK3588) · aarch64 · 5.10.160 | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Orange+Pi+5+Plus+%28RK3588%29+%C2%B7+aarch64+%C2%B7+5.10.160&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420930930)
 
 <!-- sdk-install-results:end -->
 

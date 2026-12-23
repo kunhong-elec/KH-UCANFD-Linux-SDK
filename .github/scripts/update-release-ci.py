@@ -1,4 +1,4 @@
-"""Publish release installation and QEMU driver CI badges to both public README files."""
+"""Publish release installation and driver compatibility CI badges to both public README files."""
 
 import json
 import os
@@ -14,7 +14,7 @@ START = "<!-- sdk-install-results:start -->"
 END = "<!-- sdk-install-results:end -->"
 RUN_MARKER = re.compile(r"<!-- sdk-install-run: (\d+)\.(\d+) -->")
 INSTALL_JOB = re.compile(r"Download and install on (ubuntu-[a-z0-9.-]+|archlinux-(?:standard|lts|zen))")
-QEMU_JOB = re.compile(r"Test driver in QEMU on (jetson(?:-5\.(?:10|15))?|rk3588(?:-5\.10)?)")
+DRIVER_JOB = re.compile(r"Check driver compatibility for (jetson(?:-5\.(?:10|15))?|rk3588(?:-5\.10)?)")
 READMES = {"en": "README.md", "zh": "README_zh.md"}
 RESULTS = {
     "success": ("passing", "通过", "2da44e"),
@@ -47,7 +47,7 @@ def install_jobs(repo_path, run_id):
             f"{repo_path}/actions/runs/{run_id}/jobs?filter=all&per_page=100&page={page}"
         )["jobs"]
         for job in batch:
-            match = INSTALL_JOB.fullmatch(job["name"]) or QEMU_JOB.fullmatch(job["name"])
+            match = INSTALL_JOB.fullmatch(job["name"]) or DRIVER_JOB.fullmatch(job["name"])
             if match:
                 image = match[1]
                 if image not in jobs or job["run_attempt"] > jobs[image]["run_attempt"]:
@@ -67,7 +67,7 @@ def badge(label, message, color, logo):
 def render_badges(jobs, platforms, run_url, language):
     versions = set()
     badges = []
-    guests = []
+    drivers = []
     for image, job in sorted(jobs.items()):
         platform = platforms.get((image, job["run_attempt"]), {})
         distro = platform.get("distro", image)
@@ -77,17 +77,11 @@ def render_badges(jobs, platforms, run_url, language):
         english, chinese, color = RESULTS.get(job["conclusion"], ("unknown", "未知", "6e7781"))
         message = chinese if language == "zh" else english
         image_markdown = badge(label, message, color, logo="github")
-        group = guests if QEMU_JOB.fullmatch(job["name"]) else badges
+        group = drivers if DRIVER_JOB.fullmatch(job["name"]) else badges
         group.append(f"[{image_markdown}]({run_url}/job/{int(job['id'])})")
-    if guests:
-        if language == "zh":
-            heading = "厂商内核（QEMU 驱动编译、安装、加载与卸载）"
-            note = "Jetson 使用 NVIDIA 原版内核。RK3588 使用适配 QEMU 的 Orange Pi 内核，6.1.99 另做原版配置编译检查。"
-        else:
-            heading = "Vendor kernels (QEMU driver build, install, load and unload)"
-            note = ("Jetson boots stock NVIDIA kernels. RK3588 boots Orange Pi kernels configured for QEMU. "
-                    "The 6.1.99 job also checks the stock configuration build.")
-        badges.extend(["", f"**{heading}**", "", note, "", *guests])
+    if drivers:
+        heading = "ARM64 驱动兼容性" if language == "zh" else "ARM64 driver compatibility"
+        badges.extend(["", f"**{heading}**", "", *drivers])
     if versions:
         version_line = "SDK " + ", ".join(f"`{tag}`" for tag in sorted(versions))
         badges = [version_line, "", *badges]
