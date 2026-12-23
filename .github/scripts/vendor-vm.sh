@@ -20,18 +20,20 @@ for tool in depmod modinfo modprobe rmmod; do ln -s kmod "$root/sbin/$tool"; don
 
 extra_args=
 case "$TARGET" in
-  jetson)
+  jetson|jetson-5.15|jetson-5.10)
     image="$PWD/kernel/boot/Image"
-    headers="$PWD/headers/usr/src/linux-headers-$KERNEL-ubuntu24.04_aarch64/3rdparty/canonical/linux-noble"
+    headers="$PWD/jetson-headers"
     modules="$root/lib/modules/$KERNEL"
     mkdir -p "$modules"
     cp "kernel/lib/modules/$KERNEL/kernel/drivers/net/can/dev/can-dev.ko" \
        "kernel/lib/modules/$KERNEL/kernel/net/can/can.ko" "$modules/"
     ;;
-  rk3588)
+  rk3588|rk3588-5.10)
     # Rockchip DRM calls the board's SiP firmware even without a GPU.
     # QEMU virt has no Rockchip secure monitor or display controller.
     extra_args=initcall_blacklist=rockchip_drm_init
+    # The 5.10 DMA-BUF heap also queries the board's DRAM map through SiP.
+    if [[ $TARGET == rk3588-5.10 ]]; then extra_args+=,system_heap_create; fi
     KERNEL="$KERNEL-qemu"
     image="$RUNNER_TEMP/rk-kernel/Image"
     headers="$PWD/linux"

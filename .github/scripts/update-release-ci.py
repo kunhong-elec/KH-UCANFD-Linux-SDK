@@ -13,8 +13,8 @@ from urllib.request import Request, urlopen
 START = "<!-- sdk-install-results:start -->"
 END = "<!-- sdk-install-results:end -->"
 RUN_MARKER = re.compile(r"<!-- sdk-install-run: (\d+)\.(\d+) -->")
-INSTALL_JOB = re.compile(r"Download and install on (ubuntu-[a-z0-9.-]+|archlinux-zen)")
-QEMU_JOB = re.compile(r"Test driver in QEMU on (jetson|rk3588)")
+INSTALL_JOB = re.compile(r"Download and install on (ubuntu-[a-z0-9.-]+|archlinux-(?:standard|lts|zen))")
+QEMU_JOB = re.compile(r"Test driver in QEMU on (jetson(?:-5\.(?:10|15))?|rk3588(?:-5\.10)?)")
 READMES = {"en": "README.md", "zh": "README_zh.md"}
 RESULTS = {
     "success": ("passing", "通过", "2da44e"),
@@ -82,11 +82,11 @@ def render_badges(jobs, platforms, run_url, language):
     if guests:
         if language == "zh":
             heading = "厂商内核（QEMU 驱动编译、安装、加载与卸载）"
-            note = "Jetson 使用 NVIDIA 原版内核。RK3588 先按原版配置编译驱动，再用适配 QEMU 的 Orange Pi 内核运行测试。"
+            note = "Jetson 使用 NVIDIA 原版内核。RK3588 使用适配 QEMU 的 Orange Pi 内核，6.1.99 另做原版配置编译检查。"
         else:
             heading = "Vendor kernels (QEMU driver build, install, load and unload)"
-            note = ("Jetson boots the stock NVIDIA kernel. RK3588 checks the stock configuration build "
-                    "and runs the driver on an Orange Pi kernel configured for QEMU.")
+            note = ("Jetson boots stock NVIDIA kernels. RK3588 boots Orange Pi kernels configured for QEMU. "
+                    "The 6.1.99 job also checks the stock configuration build.")
         badges.extend(["", f"**{heading}**", "", note, "", *guests])
     if versions:
         version_line = "SDK " + ", ".join(f"`{tag}`" for tag in sorted(versions))
