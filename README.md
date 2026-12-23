@@ -7,26 +7,26 @@
 ## Release installation CI
 
 <!-- sdk-install-results:start -->
-<!-- sdk-install-run: 33.1 -->
+<!-- sdk-install-run: 34.1 -->
 
 SDK `1.7.2`
 
-[![Arch Linux · x86_64 · 6.18.68-2-lts | passing](https://img.shields.io/badge/passing-2da44e?label=Arch+Linux+%C2%B7+x86_64+%C2%B7+6.18.68-2-lts&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420931111)
-[![Arch Linux · x86_64 · 7.3.9-arch1-1 | passing](https://img.shields.io/badge/passing-2da44e?label=Arch+Linux+%C2%B7+x86_64+%C2%B7+7.3.9-arch1-1&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420930885)
-[![Arch Linux · x86_64 · 7.3.9-zen1-1-zen | passing](https://img.shields.io/badge/passing-2da44e?label=Arch+Linux+%C2%B7+x86_64+%C2%B7+7.3.9-zen1-1-zen&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420930917)
-[![Ubuntu 22.04.5 LTS · x86_64 · 6.8.0-1077-azure | passing](https://img.shields.io/badge/passing-2da44e?label=Ubuntu+22.04.5+LTS+%C2%B7+x86_64+%C2%B7+6.8.0-1077-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420931386)
-[![Ubuntu 24.04.5 LTS · x86_64 · 7.0.0-1020-azure | passing](https://img.shields.io/badge/passing-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420931205)
-[![Ubuntu 24.04.5 LTS · aarch64 · 7.0.0-1020-azure | passing](https://img.shields.io/badge/passing-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420930479)
-[![Ubuntu 26.04.1 LTS · x86_64 · 7.0.0-1024-azure | passing](https://img.shields.io/badge/passing-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420931062)
-[![Ubuntu 26.04.1 LTS · aarch64 · 7.0.0-1024-azure | passing](https://img.shields.io/badge/passing-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420931232)
+[![Arch Linux · x86_64 · 6.18.68-2-lts | failing](https://img.shields.io/badge/failing-cf222e?label=Arch+Linux+%C2%B7+x86_64+%C2%B7+6.18.68-2-lts&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438691161)
+[![Arch Linux · x86_64 · 7.3.9-arch1-1 | passing](https://img.shields.io/badge/passing-2da44e?label=Arch+Linux+%C2%B7+x86_64+%C2%B7+7.3.9-arch1-1&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438691201)
+[![Arch Linux · x86_64 · 7.3.9-zen1-1-zen | passing](https://img.shields.io/badge/passing-2da44e?label=Arch+Linux+%C2%B7+x86_64+%C2%B7+7.3.9-zen1-1-zen&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438690905)
+[![Ubuntu 22.04.5 LTS · x86_64 · 6.8.0-1077-azure | passing](https://img.shields.io/badge/passing-2da44e?label=Ubuntu+22.04.5+LTS+%C2%B7+x86_64+%C2%B7+6.8.0-1077-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438690926)
+[![Ubuntu 24.04.5 LTS · x86_64 · 7.0.0-1020-azure | passing](https://img.shields.io/badge/passing-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438691052)
+[![Ubuntu 24.04.5 LTS · aarch64 · 7.0.0-1020-azure | passing](https://img.shields.io/badge/passing-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438691087)
+[![Ubuntu 26.04.1 LTS · x86_64 · 7.0.0-1024-azure | passing](https://img.shields.io/badge/passing-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438691278)
+[![Ubuntu 26.04.1 LTS · aarch64 · 7.0.0-1024-azure | passing](https://img.shields.io/badge/passing-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438690644)
 
 **ARM64 driver compatibility**
 
-[![NVIDIA Jetson Orin Nano · aarch64 · 6.8.12-1021-tegra | passing](https://img.shields.io/badge/passing-2da44e?label=NVIDIA+Jetson+Orin+Nano+%C2%B7+aarch64+%C2%B7+6.8.12-1021-tegra&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420931136)
-[![NVIDIA Jetson Orin Nano · aarch64 · 5.10.216-tegra | passing](https://img.shields.io/badge/passing-2da44e?label=NVIDIA+Jetson+Orin+Nano+%C2%B7+aarch64+%C2%B7+5.10.216-tegra&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420930934)
-[![NVIDIA Jetson Orin Nano · aarch64 · 5.15.148-tegra | passing](https://img.shields.io/badge/passing-2da44e?label=NVIDIA+Jetson+Orin+Nano+%C2%B7+aarch64+%C2%B7+5.15.148-tegra&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420931153)
-[![Orange Pi 5 Plus (RK3588) · aarch64 · 6.1.99 | passing](https://img.shields.io/badge/passing-2da44e?label=Orange+Pi+5+Plus+%28RK3588%29+%C2%B7+aarch64+%C2%B7+6.1.99&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420930903)
-[![Orange Pi 5 Plus (RK3588) · aarch64 · 5.10.160 | passing](https://img.shields.io/badge/passing-2da44e?label=Orange+Pi+5+Plus+%28RK3588%29+%C2%B7+aarch64+%C2%B7+5.10.160&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51284780730/job/158420930930)
+[![NVIDIA Jetson Orin Nano · aarch64 · 6.8.12-1021-tegra | passing](https://img.shields.io/badge/passing-2da44e?label=NVIDIA+Jetson+Orin+Nano+%C2%B7+aarch64+%C2%B7+6.8.12-1021-tegra&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438691085)
+[![NVIDIA Jetson Orin Nano · aarch64 · 5.10.216-tegra | passing](https://img.shields.io/badge/passing-2da44e?label=NVIDIA+Jetson+Orin+Nano+%C2%B7+aarch64+%C2%B7+5.10.216-tegra&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438690996)
+[![NVIDIA Jetson Orin Nano · aarch64 · 5.15.148-tegra | passing](https://img.shields.io/badge/passing-2da44e?label=NVIDIA+Jetson+Orin+Nano+%C2%B7+aarch64+%C2%B7+5.15.148-tegra&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438690955)
+[![Orange Pi 5 Plus (RK3588) · aarch64 · 6.1.99 | passing](https://img.shields.io/badge/passing-2da44e?label=Orange+Pi+5+Plus+%28RK3588%29+%C2%B7+aarch64+%C2%B7+6.1.99&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438691276)
+[![Orange Pi 5 Plus (RK3588) · aarch64 · 5.10.160 | passing](https://img.shields.io/badge/passing-2da44e?label=Orange+Pi+5+Plus+%28RK3588%29+%C2%B7+aarch64+%C2%B7+5.10.160&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51290053489/job/158438690848)
 
 <!-- sdk-install-results:end -->
 
