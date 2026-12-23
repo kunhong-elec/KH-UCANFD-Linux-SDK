@@ -5,10 +5,11 @@ set -euo pipefail
 export LC_ALL=C
 [[ $(uname -m) == aarch64 ]]
 scripts=$(cd "$(dirname "$0")" && pwd)
-work=$(mktemp -d)
+work="$RUNNER_TEMP/vendor"
+mkdir -p "$work"
 cd "$work"
 sudo apt-get update -qq
-sudo apt-get install -y --no-install-recommends build-essential kmod flex bison bc libelf-dev libssl-dev
+sudo apt-get install -y --no-install-recommends build-essential kmod flex bison bc libelf-dev libssl-dev gcc-13-plugin-dev
 
 fetch() {
   curl --fail --location --silent --show-error --retry 3 --max-time 300 "$1" -o "$2"
@@ -21,6 +22,9 @@ case "$TARGET" in
     echo '36242a6f1804e43f041142bdd18f2dc29dceb76d4b95666713ed15f354a86469  headers.deb' | sha256sum -c -
     dpkg-deb -x headers.deb headers
     tree="$work/headers/usr/src/linux-headers-$KERNEL-ubuntu24.04_aarch64/3rdparty/canonical/linux-noble"
+    fetch 'https://repo.download.nvidia.com/jetson/som/pool/main/n/nvidia-l4t-kernel/nvidia-l4t-kernel_6.8.12-tegra-39.2.0-20260601141651_arm64.deb' kernel.deb
+    echo 'd162b011771d7a90c198f3aa9884413da4825703441f3f537ea9ce683120c8a2  kernel.deb' | sha256sum -c -
+    dpkg-deb -x kernel.deb kernel
     symvers=e88a0a87e66d092cebdf15e1fd0924c6e83f68beaa21551ab7b8c05bc82b4fd1
     ;;
   rk3588)
@@ -53,4 +57,7 @@ version=$(modinfo -F version "$module")
 vermagic=$(modinfo -F vermagic "$module")
 printf 'SDK module %s, vermagic %s\n' "$version" "$vermagic"
 [[ $version == "Release_${RELEASE_TAG#v}_"* && $vermagic == "$KERNEL "* ]]
-echo "PASS $TARGET $KERNEL (ARM64 compile only)" | tee -a "$GITHUB_STEP_SUMMARY"
+echo "PASS $TARGET $KERNEL (stock configuration build)" | tee -a "$GITHUB_STEP_SUMMARY"
+if [[ $TARGET == rk3588 ]]; then
+  bash "$scripts/rk3588-qemu.sh" "$tree"
+fi

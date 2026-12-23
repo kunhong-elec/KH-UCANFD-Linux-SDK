@@ -34,7 +34,7 @@ jobs:
             --ref "$DEFAULT_BRANCH" --raw-field "tag=$RELEASE_TAG"
 
   install:
-    name: ${{ matrix.board && 'Compile driver for' || 'Download and install on' }} ${{ matrix.image }}
+    name: ${{ matrix.board && 'Test driver in QEMU on' || 'Download and install on' }} ${{ matrix.image }}
     if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
     strategy:
       fail-fast: false
@@ -60,7 +60,7 @@ jobs:
             board: Orange Pi 5 Plus (RK3588)
             kernel: 6.1.99-rockchip-rk3588
     runs-on: ${{ matrix.runner || matrix.image }}
-    timeout-minutes: ${{ matrix.image == 'archlinux-zen' && 40 || 20 }}
+    timeout-minutes: ${{ matrix.image == 'rk3588' && 75 || matrix.image == 'archlinux-zen' && 40 || 20 }}
     env:
       ARCH_KERNEL: 7.3.9-zen1-1-zen
     defaults:
@@ -91,6 +91,11 @@ jobs:
           elif [[ -n "$BOARD" ]]; then
             PRETTY_NAME="$BOARD"
             kernel=$TARGET_KERNEL
+            if [[ "$RUNNER_IMAGE" == rk3588 ]]; then
+              kernel+="-qemu"
+              # Kernel configuration tracks compiler and binutils versions.
+              echo "runner_image=$ImageVersion" >> "$GITHUB_OUTPUT"
+            fi
           fi
           printf 'Testing SDK %s on %s (%s), kernel %s\n' "$RELEASE_TAG" "$PRETTY_NAME" "$arch" "$kernel" | tee -a "$GITHUB_STEP_SUMMARY"
           printf 'tag=%s\n' "$RELEASE_TAG" >> "$GITHUB_OUTPUT"
@@ -135,7 +140,14 @@ jobs:
         if: matrix.image == 'archlinux-zen' || matrix.board
         with:
           persist-credentials: false
-      - name: Compile and verify the ARM64 vendor module
+      - name: Restore the Orange Pi QEMU kernel
+        if: matrix.image == 'rk3588'
+        id: rk-cache
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: ${{ runner.temp }}/rk-kernel
+          key: rk-arm64-noble-${{ steps.platform.outputs.runner_image }}-${{ hashFiles('.github/scripts/build-vendor-module.sh', '.github/scripts/rk3588-qemu.sh') }}
+      - name: Compile the vendor module and prepare the ARM64 kernel
         if: matrix.board
         env:
           TARGET: ${{ matrix.image }}
@@ -143,6 +155,21 @@ jobs:
           RELEASE_TAG: ${{ steps.platform.outputs.tag }}
           SDK_DIR: ${{ steps.sdk.outputs.directory }}
         run: bash .github/scripts/build-vendor-module.sh
+
+      - name: Save the Orange Pi QEMU kernel
+        if: matrix.image == 'rk3588' && steps.rk-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: ${{ runner.temp }}/rk-kernel
+          key: ${{ steps.rk-cache.outputs.cache-primary-key }}
+      - name: Install, load and unload the driver in QEMU
+        if: matrix.board
+        env:
+          TARGET: ${{ matrix.image }}
+          KERNEL: ${{ matrix.kernel }}
+          SDK_DIR: ${{ steps.sdk.outputs.directory }}
+          RELEASE_TAG: ${{ steps.platform.outputs.tag }}
+        run: bash .github/scripts/vendor-vm.sh
 
       - name: Boot Arch Linux and test standard and DKMS installation
         if: matrix.image == 'archlinux-zen'
