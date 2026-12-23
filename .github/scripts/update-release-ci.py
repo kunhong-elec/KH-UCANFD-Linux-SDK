@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 START = "<!-- sdk-install-results:start -->"
 END = "<!-- sdk-install-results:end -->"
 RUN_MARKER = re.compile(r"<!-- sdk-install-run: (\d+)\.(\d+) -->")
-INSTALL_JOB = re.compile(r"Download and install on (ubuntu-[a-z0-9.-]+)")
+INSTALL_JOB = re.compile(r"Download and install on (ubuntu-[a-z0-9.-]+|archlinux-zen)")
 READMES = {"en": "README.md", "zh": "README_zh.md"}
 RESULTS = {
     "success": ("passing", "通过", "2da44e"),
