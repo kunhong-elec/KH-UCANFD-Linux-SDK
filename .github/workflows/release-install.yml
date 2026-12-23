@@ -34,7 +34,7 @@ jobs:
             --ref "$DEFAULT_BRANCH" --raw-field "tag=$RELEASE_TAG"
 
   install:
-    name: Download and install on ${{ matrix.image }}
+    name: ${{ matrix.board && 'Compile driver for' || 'Download and install on' }} ${{ matrix.image }}
     if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
     strategy:
       fail-fast: false
@@ -46,7 +46,20 @@ jobs:
           - ubuntu-26.04
           - ubuntu-26.04-arm
           - archlinux-zen
-    runs-on: ${{ matrix.image == 'archlinux-zen' && 'ubuntu-24.04' || matrix.image }}
+          - jetson
+          - rk3588
+        include:
+          - image: archlinux-zen
+            runner: ubuntu-24.04
+          - image: jetson
+            runner: ubuntu-24.04-arm
+            board: NVIDIA Jetson Orin Nano
+            kernel: 6.8.12-1021-tegra
+          - image: rk3588
+            runner: ubuntu-24.04-arm
+            board: Orange Pi 5 Plus (RK3588)
+            kernel: 6.1.99-rockchip-rk3588
+    runs-on: ${{ matrix.runner || matrix.image }}
     timeout-minutes: ${{ matrix.image == 'archlinux-zen' && 40 || 20 }}
     env:
       ARCH_KERNEL: 7.3.9-zen1-1-zen
@@ -59,6 +72,8 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.tag }}
           RUNNER_IMAGE: ${{ matrix.image }}
+          BOARD: ${{ matrix.board }}
+          TARGET_KERNEL: ${{ matrix.kernel }}
         run: |
           releases="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases"
           if [[ -z "$RELEASE_TAG" ]]; then
@@ -73,6 +88,9 @@ jobs:
           if [[ "$RUNNER_IMAGE" == archlinux-zen ]]; then
             PRETTY_NAME='Arch Linux'
             kernel=$ARCH_KERNEL
+          elif [[ -n "$BOARD" ]]; then
+            PRETTY_NAME="$BOARD"
+            kernel=$TARGET_KERNEL
           fi
           printf 'Testing SDK %s on %s (%s), kernel %s\n' "$RELEASE_TAG" "$PRETTY_NAME" "$arch" "$kernel" | tee -a "$GITHUB_STEP_SUMMARY"
           printf 'tag=%s\n' "$RELEASE_TAG" >> "$GITHUB_OUTPUT"
@@ -114,9 +132,18 @@ jobs:
           printf 'directory=%s/%s\n' "$PWD" "$directory" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        if: matrix.image == 'archlinux-zen'
+        if: matrix.image == 'archlinux-zen' || matrix.board
         with:
           persist-credentials: false
+      - name: Compile and verify the ARM64 vendor module
+        if: matrix.board
+        env:
+          TARGET: ${{ matrix.image }}
+          KERNEL: ${{ matrix.kernel }}
+          RELEASE_TAG: ${{ steps.platform.outputs.tag }}
+          SDK_DIR: ${{ steps.sdk.outputs.directory }}
+        run: bash .github/scripts/build-vendor-module.sh
+
       - name: Boot Arch Linux and test standard and DKMS installation
         if: matrix.image == 'archlinux-zen'
         env:
@@ -124,7 +151,7 @@ jobs:
         run: bash .github/scripts/arch-zen-vm.sh
 
       - name: Install prerequisites and SDK
-        if: matrix.image != 'archlinux-zen'
+        if: startsWith(matrix.image, 'ubuntu-')
         working-directory: ${{ steps.sdk.outputs.directory }}
         run: |
           sudo ./build.sh -p
@@ -136,7 +163,7 @@ jobs:
           sudo ./build.sh
 
       - name: Verify the installed driver and tools
-        if: matrix.image != 'archlinux-zen'
+        if: startsWith(matrix.image, 'ubuntu-')
         run: |
           modinfo -F depends kcan
           if ! sudo modprobe kcan; then

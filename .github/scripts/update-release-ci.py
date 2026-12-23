@@ -1,4 +1,4 @@
-"""Publish Release installation CI badges to both public README files."""
+"""Publish release installation and vendor build CI badges to both public README files."""
 
 import json
 import os
@@ -14,6 +14,7 @@ START = "<!-- sdk-install-results:start -->"
 END = "<!-- sdk-install-results:end -->"
 RUN_MARKER = re.compile(r"<!-- sdk-install-run: (\d+)\.(\d+) -->")
 INSTALL_JOB = re.compile(r"Download and install on (ubuntu-[a-z0-9.-]+|archlinux-zen)")
+BUILD_JOB = re.compile(r"Compile driver for (jetson|rk3588)")
 READMES = {"en": "README.md", "zh": "README_zh.md"}
 RESULTS = {
     "success": ("passing", "通过", "2da44e"),
@@ -46,7 +47,8 @@ def install_jobs(repo_path, run_id):
             f"{repo_path}/actions/runs/{run_id}/jobs?filter=all&per_page=100&page={page}"
         )["jobs"]
         for job in batch:
-            if match := INSTALL_JOB.fullmatch(job["name"]):
+            match = INSTALL_JOB.fullmatch(job["name"]) or BUILD_JOB.fullmatch(job["name"])
+            if match:
                 image = match[1]
                 if image not in jobs or job["run_attempt"] > jobs[image]["run_attempt"]:
                     jobs[image] = job
@@ -65,6 +67,7 @@ def badge(label, message, color, logo):
 def render_badges(jobs, platforms, run_url, language):
     versions = set()
     badges = []
+    builds = []
     for image, job in sorted(jobs.items()):
         platform = platforms.get((image, job["run_attempt"]), {})
         distro = platform.get("distro", image)
@@ -74,7 +77,11 @@ def render_badges(jobs, platforms, run_url, language):
         english, chinese, color = RESULTS.get(job["conclusion"], ("unknown", "未知", "6e7781"))
         message = chinese if language == "zh" else english
         image_markdown = badge(label, message, color, logo="github")
-        badges.append(f"[{image_markdown}]({run_url}/job/{int(job['id'])})")
+        group = builds if BUILD_JOB.fullmatch(job["name"]) else badges
+        group.append(f"[{image_markdown}]({run_url}/job/{int(job['id'])})")
+    if builds:
+        heading = "厂商内核（仅编译）" if language == "zh" else "Vendor kernels (compile only)"
+        badges.extend(["", f"**{heading}**", "", *builds])
     if versions:
         version_line = "SDK " + ", ".join(f"`{tag}`" for tag in sorted(versions))
         badges = [version_line, "", *badges]
