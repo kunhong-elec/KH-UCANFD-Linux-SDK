@@ -7,21 +7,23 @@
 ## Release 下载安装 CI
 
 <!-- sdk-install-results:start -->
-<!-- sdk-install-run: 23.1 -->
+<!-- sdk-install-run: 29.1 -->
 
 SDK `1.7.2`
 
-[![Arch Linux · x86_64 · 7.3.9-zen1-1-zen | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Arch+Linux+%C2%B7+x86_64+%C2%B7+7.3.9-zen1-1-zen&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51263595082/job/158351253170)
-[![Ubuntu 22.04.5 LTS · x86_64 · 6.8.0-1077-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+22.04.5+LTS+%C2%B7+x86_64+%C2%B7+6.8.0-1077-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51263595082/job/158351252833)
-[![Ubuntu 24.04.5 LTS · x86_64 · 7.0.0-1020-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51263595082/job/158351253676)
-[![Ubuntu 24.04.5 LTS · aarch64 · 7.0.0-1020-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51263595082/job/158351253354)
-[![Ubuntu 26.04.1 LTS · x86_64 · 7.0.0-1024-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51263595082/job/158351253241)
-[![Ubuntu 26.04.1 LTS · aarch64 · 7.0.0-1024-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51263595082/job/158351253242)
+[![Arch Linux · x86_64 · 7.3.9-zen1-1-zen | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Arch+Linux+%C2%B7+x86_64+%C2%B7+7.3.9-zen1-1-zen&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51274151544/job/158385839966)
+[![Ubuntu 22.04.5 LTS · x86_64 · 6.8.0-1077-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+22.04.5+LTS+%C2%B7+x86_64+%C2%B7+6.8.0-1077-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51274151544/job/158385839830)
+[![Ubuntu 24.04.5 LTS · x86_64 · 7.0.0-1020-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51274151544/job/158385839758)
+[![Ubuntu 24.04.5 LTS · aarch64 · 7.0.0-1020-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+24.04.5+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1020-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51274151544/job/158385839815)
+[![Ubuntu 26.04.1 LTS · x86_64 · 7.0.0-1024-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+x86_64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51274151544/job/158385839857)
+[![Ubuntu 26.04.1 LTS · aarch64 · 7.0.0-1024-azure | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Ubuntu+26.04.1+LTS+%C2%B7+aarch64+%C2%B7+7.0.0-1024-azure&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51274151544/job/158385839412)
 
-**厂商内核（仅编译）**
+**厂商内核（QEMU 驱动编译、安装、加载与卸载）**
 
-[![NVIDIA Jetson Orin Nano · aarch64 · 6.8.12-1021-tegra | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=NVIDIA+Jetson+Orin+Nano+%C2%B7+aarch64+%C2%B7+6.8.12-1021-tegra&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51263595082/job/158351253318)
-[![Orange Pi 5 Plus (RK3588) · aarch64 · 6.1.99-rockchip-rk3588 | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Orange+Pi+5+Plus+%28RK3588%29+%C2%B7+aarch64+%C2%B7+6.1.99-rockchip-rk3588&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51263595082/job/158351253327)
+Jetson 使用 NVIDIA 原版内核。RK3588 先按原版配置编译驱动，再用适配 QEMU 的 Orange Pi 内核运行测试。
+
+[![NVIDIA Jetson Orin Nano · aarch64 · 6.8.12-1021-tegra | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=NVIDIA+Jetson+Orin+Nano+%C2%B7+aarch64+%C2%B7+6.8.12-1021-tegra&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51274151544/job/158385839723)
+[![Orange Pi 5 Plus (RK3588) · aarch64 · 6.1.99-rockchip-rk3588-qemu | 通过](https://img.shields.io/badge/%E9%80%9A%E8%BF%87-2da44e?label=Orange+Pi+5+Plus+%28RK3588%29+%C2%B7+aarch64+%C2%B7+6.1.99-rockchip-rk3588-qemu&logo=github&labelColor=30363d)](https://github.com/kunhong-elec/KH-UCANFD-Linux-SDK/actions/runs/51274151544/job/158385839789)
 
 <!-- sdk-install-results:end -->
 
