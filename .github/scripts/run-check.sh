@@ -16,6 +16,16 @@ if bash "$scripts/$script" >"$log" 2>&1; then
   echo "$label passed."
 else
   status=$?
+  if [[ $1 == arch ]]; then
+    # Only emit fixed phase names, never the raw console text.
+    if grep -Fxq 'Testing dkms installation' "$log"; then
+      label="DKMS installation check"
+    elif grep -Fxq 'Testing standard installation' "$log"; then
+      label="Standard installation check"
+    else
+      label="Arch Linux preparation"
+    fi
+  fi
   echo "::error::$label failed (exit $status)."
   exit "$status"
 fi

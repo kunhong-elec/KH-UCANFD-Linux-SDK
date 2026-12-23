@@ -209,6 +209,8 @@ jobs:
         if: startsWith(matrix.image, 'ubuntu-')
         working-directory: ${{ steps.sdk.outputs.directory }}
         run: |
+          # Omit the routine host status notice from needrestart.
+          exec > >(sed -u '/^No VM guests are running outdated hypervisor .* binaries on this host\.$/d') 2>&1
           sudo ./build.sh -p
           # Minimal cloud images may ship CAN support in the extra modules package.
           if ! sudo modprobe --quiet can-dev; then
